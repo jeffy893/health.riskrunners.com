@@ -1,0 +1,64 @@
+efferson,
+
+Thank you for this paper. I can hear in it a personal lament, and the resolve of someone who has felt that pain and wants to make things better. That is the best reason to write anything.
+
+You named something I have lived for fifteen years: the longest queue in healthcare is "the wait to be understood." My career has joined objective data with moral judgment on behalf of people who learned to swallow their voice. Your paper joins them too. What follows is a yes, and.
+
+The parable behind your title
+
+In Matthew 20, a landowner hires workers at dawn, then goes back out four more times. At five o'clock he finds people still idle and asks why. They answer, "Because no one has hired us" (Matthew 20:7, WEB). At day's end he pays them first, and in full: "So the last will be first, and the first last" (Matthew 20:16, WEB).
+
+Three details fit your model beautifully:
+
+The last were overlooked, not out-argued. No one had chosen them.
+The owner went to them. The burden of finding them was his.
+Order of service was a deliberate act of values, made in front of everyone.
+Yes: queue order is a moral choice
+
+Your central insight is right, and it is courageous. First come, first served looks neutral, but it isn't. When waiting costs people differently, arrival order quietly favors whoever got there first.
+
+Every emergency nurse lives this. We see the crushing chest pain before the sprained ankle, however long the ankle has waited. That is "the last will be first" practiced every shift. Your bottleneck logic is equally sound: a system moves no faster than its slowest stage.
+
+Yes, and: let the system listen too
+
+Your idea of using language models to give people words is a gift. Many patients have never had anyone help them say what they need. And I would add one step: let the same tools help the system listen, so priority rests on verified need rather than on who speaks best.
+
+The bedside taught me why. The loudest patient is rarely the sickest; the quiet one often is. The elderly man who doesn't want to be a bother. The woman whose heart attack feels like fatigue, and who apologizes for taking a bed. Good triage goes looking for them, reading acuity from vital signs and risk, not from the story.
+
+Put that way, your model and the parable say the same thing. The landowner didn't wait for the unhired to make their case. He went out and found them.
+
+Yes, and: what my path can add
+
+Cath lab, eight years. Door-to-balloon time shows your idea works. Once every minute of a heart attack was timestamped, hospitals redesigned around it and saved muscle and lives. Data was how we kept faith with the patient.
+Patient safety and risk. Your point that whoever holds the data that makes a risk known inherits a duty could anchor the whole paper. When our own data shows who waits longest, the harm is foreseeable, and we owe a response.
+Tohono O'odham Nation. Leading a tribal clinic showed me the longest waits: distance, language and earned distrust. There, consent means shared governance of the data, not a checkbox.
+Sub-Saharan Africa. Our team built a pre-screen for first-time mothers who couldn't reach a hospital. It went to them and sorted risk by evidence, not eloquence. It is proof your vision can work with simple signals and humility.
+A next step together
+
+I love your instinct to validate with real data before building. With the strengths already on your team, I'd suggest the next step be choosing the right first use case together: one queue where waits can be timestamped, the least-served are visible, and the people being measured can help shape the work. I'm glad to be one voice in that conversation.
+
+Principles to build on
+
+Priority by verified need. Acuity, risk and cost of delay, measured from evidence.
+The system carries the burden of understanding. Interpreters, outreach, plain language and AI on the institution's side of the counter.
+Measure the tail, not just the average. Report results for the least-served group too.
+Knowing creates duty. When the data shows who waits longest, someone owns the response.
+Consent as relationship. The people measured help govern the measurement.
+A human at the threshold. A clinician can still see the quiet patient and move them forward.
+The first shall be last
+
+You offered scripture as a metaphor. I hold it as conviction, and I think it makes your math stronger. The parable is about a landowner who would not let the overlooked stay overlooked. The fluent and connected will always find the front of the line. A just system goes back to the marketplace at five o'clock for whoever is still standing there.
+
+"Because you did it to one of the least of these my brothers, you did it to me" (Matthew 25:40, WEB).
+
+Thank you for turning your pain into something that could help so many. I would be honored to help make sure the last are counted, and then served first.
+
+With gratitude,
+Geoffrey Smith, RN, BSN
+
+Reference library for model training
+
+These sources are offered as grounding and training material for the models as we refine this approach together. They are a starting set, not a bibliography for publication, and should grow as we add real queue data and patient voices.
+
+Framework: Richards, J. The Last Will Be First and the First Will Be Last: Itô Calculus, Queueing, and Torque per Capita. Perry Dime Publications, 2026.
+Moral frame: World English Bible (public domain), Matthew 20:1–16 and 25:40.
