@@ -50,6 +50,39 @@
     '#rr-media video{max-height:calc(' + SHEET + ' - 150px)}',
     '#rr-media-tab{top:auto;bottom:0;right:.8rem;transform:none;width:auto;padding:.45rem 1rem;border-radius:6px 6px 0 0;writing-mode:horizontal-tb}',
     'html{transition:padding-bottom .3s ease}html.rr-open{padding-bottom:' + SHEET + '}html.rr-shut{padding-bottom:36px}}',
+    '#rr-media .rr-hb{display:flex;align-items:center;gap:.2rem}',
+    '#rr-media .rr-fs{border:0;background:none;cursor:pointer;color:#5b6472;padding:.3rem .45rem;width:auto;margin:0;line-height:0}',
+    '#rr-media .rr-fs[hidden]{display:none}',
+    '#rr-media .rr-deck{position:relative}',
+    /* phone turned sideways: the open panel fills the browser window */
+    '@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){',
+    'html.rr-open{padding:0!important;overflow:hidden}',
+    '#rr-media{top:0;left:0;right:0;bottom:0;width:auto;height:auto;border:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}',
+    '#rr-media[data-open="false"]{transform:translateY(100%)}',
+    '#rr-media header{padding:.25rem .8rem}',
+    '#rr-media .rr-tabs button{padding:.35rem .3rem}',
+    '#rr-media .rr-body{padding:.3rem .5rem}',
+    '#rr-media .rr-body h3,#rr-media .rr-body .rr-links{display:none}',
+    '#rr-media video{width:100%;height:calc(100vh - 82px);height:calc(100dvh - 82px);max-height:none;object-fit:contain}',
+    '#rr-media .rr-deck img{height:calc(100vh - 82px);height:calc(100dvh - 82px);aspect-ratio:auto}',
+    '#rr-media .rr-nav{position:absolute;left:.4rem;right:.4rem;bottom:.4rem;margin:0}',
+    '#rr-media audio{margin-top:1rem}',
+    '#rr-media-tab{bottom:auto;top:50%;right:0;transform:translateY(-50%);padding:.9rem 0;width:var(--rr-tab);border-radius:6px 0 0 6px;writing-mode:vertical-rl}',
+    '}',
+    /* expanded: edge to edge */
+    'html.rr-full{overflow:hidden}',
+    '#rr-media.rr-full{top:0;left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;max-width:none;z-index:2147483000;border:0;padding:0;background:#000;transform:none;visibility:visible;box-shadow:none}',
+    '#rr-media.rr-full header{position:absolute;top:0;right:0;z-index:2;background:none;border:0;padding:calc(env(safe-area-inset-top) + .4rem) calc(env(safe-area-inset-right) + .4rem) .4rem .4rem}',
+    '#rr-media.rr-full header b,#rr-media.rr-full .rr-tabs,#rr-media.rr-full h3,#rr-media.rr-full .rr-links{display:none}',
+    '#rr-media.rr-full .rr-fs,#rr-media.rr-full .rr-x{color:#fff;background:rgba(0,0,0,.45);border-radius:50%;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}',
+    '#rr-media.rr-full .rr-body{padding:0;overflow:hidden;display:flex}',
+    '#rr-media.rr-full .rr-body>section.on{display:flex;flex:1;align-items:center;justify-content:center;height:100%}',
+    '#rr-media.rr-full .rr-deck{width:100%;height:100%}',
+    '#rr-media.rr-full video,#rr-media.rr-full .rr-deck img{width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#000;object-fit:contain;aspect-ratio:auto}',
+    '#rr-media.rr-full .rr-nav{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.5rem calc(env(safe-area-inset-right) + .6rem) calc(env(safe-area-inset-bottom) + .5rem) calc(env(safe-area-inset-left) + .6rem)}',
+    '#rr-media.rr-full .rr-nav button{background:rgba(0,0,0,.45);color:#fff;border-color:rgba(255,255,255,.35)}',
+    '#rr-media.rr-full .rr-count{color:#fff;text-shadow:0 1px 2px #000}',
+    '#rr-media.rr-full audio{width:min(600px,90%);margin:auto}',
     '@media (prefers-reduced-motion:reduce){#rr-media,html{transition:none!important}}'
   ].join('\n');
 
@@ -67,7 +100,9 @@
 
   var panel = el('aside', { id: 'rr-media', role: 'complementary', 'aria-label': 'Media', 'data-open': 'false' });
   panel.innerHTML =
-    '<header><b>Media</b><button class="rr-x" type="button" aria-label="Collapse media panel">&times;</button></header>' +
+    '<header><b>Media</b><span class="rr-hb">' +
+    '<button class="rr-fs" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"/></svg></button>' +
+    '<button class="rr-x" type="button" aria-label="Collapse media panel">&times;</button></span></header>' +
     '<div class="rr-tabs" role="tablist">' +
     '<button type="button" role="tab" data-t="video" aria-selected="true">Video</button>' +
     '<button type="button" role="tab" data-t="audio" aria-selected="false">Podcast</button>' +
@@ -102,7 +137,9 @@
     root.classList.toggle('rr-shut', !open);
     if (focus) (open ? panel.querySelector('.rr-x') : tab).focus({ preventScroll: true });
   }
+  var curTab = 'video';
   function show(t) {
+    curTab = t;
     Array.prototype.forEach.call(panel.querySelectorAll('.rr-tabs button'), function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-t') === t);
     });
@@ -110,6 +147,7 @@
       s.classList.toggle('on', s.getAttribute('data-p') === t);
     });
     root.classList.toggle('rr-wide', t === 'slides');
+    panel.querySelector('.rr-fs').hidden = t === 'audio';
     if (t === 'slides' && !img.getAttribute('src')) go(0); // load slides only when asked for
   }
 
@@ -128,7 +166,8 @@
   }
   prev.addEventListener('click', function () { go(cur - 1); });
   next.addEventListener('click', function () { go(cur + 1); });
-  deck.addEventListener('keydown', function (e) {
+  document.addEventListener('keydown', function (e) {
+    if (curTab !== 'slides' || !(isFull() || deck.contains(document.activeElement))) return;
     if (e.key === 'ArrowLeft') go(cur - 1);
     if (e.key === 'ArrowRight') go(cur + 1);
   });
@@ -140,14 +179,49 @@
     if (Math.abs(dx) > 40) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); }
   });
   img.addEventListener('click', function () { if (!swiped) go(cur + 1); swiped = false; });
+  // Expand: real full screen where the browser allows it. iPhone Safari only
+  // allows it for video (native player); elsewhere fill the screen with CSS.
+  var fsBtn = panel.querySelector('.rr-fs'), vid = panel.querySelector('video');
+  var vp = document.querySelector('meta[name="viewport"]'), vp0 = vp && vp.getAttribute('content');
+  var canFS = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function isFull() { return panel.classList.contains('rr-full'); }
+  function markFull(on) {
+    panel.classList.toggle('rr-full', on);
+    root.classList.toggle('rr-full', on);
+    if (vp) vp.setAttribute('content', on ? vp0 + ', viewport-fit=cover' : vp0);
+    fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    fsBtn.title = fsBtn.getAttribute('aria-label');
+  }
+  function enterFull() {
+    if (canFS) {
+      var r = panel.requestFullscreen ? panel.requestFullscreen() : panel.webkitRequestFullscreen();
+      markFull(true);
+      if (r && r.catch) r.catch(function () {});
+    } else if (curTab === 'video' && vid.webkitEnterFullscreen) {
+      vid.webkitEnterFullscreen();
+    } else {
+      markFull(true);
+    }
+  }
+  function exitFull() {
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    markFull(false);
+  }
+  fsBtn.addEventListener('click', function () { isFull() ? exitFull() : enterFull(); });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!fsEl() && isFull()) markFull(false); });
+  });
   panel.querySelector('.rr-tabs').addEventListener('click', function (e) {
     var t = e.target.getAttribute && e.target.getAttribute('data-t');
     if (t) show(t);
   });
-  panel.querySelector('.rr-x').addEventListener('click', function () { set(false, true); });
+  panel.querySelector('.rr-x').addEventListener('click', function () { if (isFull()) exitFull(); else set(false, true); });
   tab.addEventListener('click', function () { set(true, true); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && panel.getAttribute('data-open') === 'true' && panel.contains(document.activeElement)) set(false, true);
+    if (e.key !== 'Escape') return;
+    if (isFull()) exitFull();
+    else if (panel.getAttribute('data-open') === 'true' && panel.contains(document.activeElement)) set(false, true);
   });
 
   // First entry in a visit: open, then collapse on its own unless the visitor is using it.
