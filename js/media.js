@@ -108,7 +108,7 @@
     '<button type="button" role="tab" data-t="audio" aria-selected="false">Podcast</button>' +
     '<button type="button" role="tab" data-t="slides" aria-selected="false">Slides</button></div>' +
     '<div class="rr-body">' +
-    '<section data-p="video" class="on"><h3>' + M.videoTitle + '</h3><video controls preload="none" playsinline src="' + enc(M.video) + '"></video>' +
+    '<section data-p="video" class="on"><h3>' + M.videoTitle + '</h3><video controls preload="none" playsinline poster="media/poster.jpg" src="' + enc(M.video) + '"></video>' +
     '<p class="rr-links"><a href="' + enc(M.video) + '" download>Download video</a></p></section>' +
     '<section data-p="audio"><h3>' + M.audioTitle + '</h3><audio controls preload="none" src="' + enc(M.audio) + '"></audio>' +
     '<p class="rr-links"><a href="' + enc(M.audio) + '" download>Download podcast</a></p></section>' +
