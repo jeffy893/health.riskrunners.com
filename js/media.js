@@ -9,6 +9,7 @@
     "audio": "Why_You_Wait_So_Long_for_Healthcare.m4a",
     "audioTitle": "Why You Wait So Long for Healthcare",
     "slides": "Mathematics_of_the_Moral_Queue.pdf",
+    "slideCount": 17,
     "slidesTitle": "Mathematics of the Moral Queue: slide deck"
   };
   var KEY = 'rr-media-seen';
@@ -30,8 +31,11 @@
     '#rr-media h3{margin:0 0 .5rem;font:600 .95rem system-ui,sans-serif;color:#1f4e79;border:0}',
     '#rr-media video{width:100%;max-height:calc(100vh - 230px);background:#000;border-radius:4px;display:block}',
     '#rr-media audio{width:100%;display:block}',
-    '#rr-media .rr-frame{height:calc(100% - 4.2rem);min-height:240px}',
-    '#rr-media iframe{width:100%;height:100%;border:1px solid #d9dde3;border-radius:4px;background:#f2efe8}',
+    '#rr-media .rr-deck img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border:1px solid #d9dde3;border-radius:4px;background:#f2efe8;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}',
+    '#rr-media .rr-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem}',
+    '#rr-media .rr-nav button{width:44px;height:36px;margin:0;padding:0;border:1px solid #bfc5ce;border-radius:4px;background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:#1b1f27}',
+    '#rr-media .rr-nav button:disabled{opacity:.35;cursor:default}',
+    '#rr-media .rr-count{font:600 .82rem system-ui,sans-serif;color:#5b6472;font-variant-numeric:tabular-nums}',
     '#rr-media .rr-links{margin:.5rem 0 0;font-size:.82rem}',
     '#rr-media .rr-links a{color:var(--accent,#8a1c2b);font-weight:600}',
     '#rr-media-tab{position:fixed;z-index:60;right:0;top:50%;transform:translateY(-50%);width:var(--rr-tab);padding:.9rem 0;border:0;border-radius:6px 0 0 6px;background:var(--accent,#8a1c2b);color:#fff;font:700 .85rem system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;writing-mode:vertical-rl;box-shadow:-2px 0 8px rgba(0,0,0,.2)}',
@@ -73,8 +77,12 @@
     '<p class="rr-links"><a href="' + enc(M.video) + '" download>Download video</a></p></section>' +
     '<section data-p="audio"><h3>' + M.audioTitle + '</h3><audio controls preload="none" src="' + enc(M.audio) + '"></audio>' +
     '<p class="rr-links"><a href="' + enc(M.audio) + '" download>Download podcast</a></p></section>' +
-    '<section data-p="slides"><h3>' + M.slidesTitle + '</h3><div class="rr-frame"></div>' +
-    '<p class="rr-links"><a href="' + enc(M.slides) + '" target="_blank" rel="noopener">Open slide deck in a new tab (PDF)</a></p></section>' +
+    '<section data-p="slides"><h3>' + M.slidesTitle + '</h3>' +
+    '<div class="rr-deck"><img alt="" decoding="async">' +
+    '<div class="rr-nav"><button type="button" class="rr-prev" aria-label="Previous slide">&#8249;</button>' +
+    '<span class="rr-count" aria-live="polite"></span>' +
+    '<button type="button" class="rr-next" aria-label="Next slide">&#8250;</button></div></div>' +
+    '<p class="rr-links"><a href="' + enc(M.slides) + '" target="_blank" rel="noopener">Download slide deck (PDF)</a></p></section>' +
     '</div>';
 
   var tab = el('button', { id: 'rr-media-tab', type: 'button', 'aria-controls': 'rr-media', 'aria-expanded': 'false' }, 'Media');
@@ -102,11 +110,36 @@
       s.classList.toggle('on', s.getAttribute('data-p') === t);
     });
     root.classList.toggle('rr-wide', t === 'slides');
-    var box = panel.querySelector('.rr-frame');
-    if (t === 'slides' && !box.firstChild) { // load the PDF only when asked for
-      box.appendChild(el('iframe', { src: enc(M.slides) + '#view=Fit&navpanes=0', title: M.slidesTitle }));
-    }
+    if (t === 'slides' && !img.getAttribute('src')) go(0); // load slides only when asked for
   }
+
+  // Slide viewer: one image per slide; buttons, arrow keys, tap and swipe.
+  var deck = panel.querySelector('.rr-deck'), img = deck.querySelector('img'), cur = 0;
+  var prev = deck.querySelector('.rr-prev'), next = deck.querySelector('.rr-next'), count = deck.querySelector('.rr-count');
+  function src(i) { return 'media/slides/' + (i < 9 ? '0' : '') + (i + 1) + '.jpg'; }
+  function go(i) {
+    cur = Math.max(0, Math.min(M.slideCount - 1, i));
+    img.src = src(cur);
+    img.alt = M.slidesTitle + ', slide ' + (cur + 1) + ' of ' + M.slideCount;
+    count.textContent = (cur + 1) + ' / ' + M.slideCount;
+    prev.disabled = cur === 0;
+    next.disabled = cur === M.slideCount - 1;
+    if (cur + 1 < M.slideCount) new Image().src = src(cur + 1); // preload next
+  }
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  deck.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(cur - 1);
+    if (e.key === 'ArrowRight') go(cur + 1);
+  });
+  var x0 = null, swiped = false;
+  img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; swiped = false; }, { passive: true });
+  img.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); }
+  });
+  img.addEventListener('click', function () { if (!swiped) go(cur + 1); swiped = false; });
   panel.querySelector('.rr-tabs').addEventListener('click', function (e) {
     var t = e.target.getAttribute && e.target.getAttribute('data-t');
     if (t) show(t);
