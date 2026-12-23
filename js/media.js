@@ -17,7 +17,7 @@
 
   var css = [
     ':root{--rr-w:' + W + 'px;--rr-tab:' + TAB + 'px}',
-    '#rr-media{position:fixed;z-index:60;background:#fff;color:#1b1f27;font:14px/1.45 system-ui,sans-serif;box-shadow:0 0 18px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .3s ease,visibility .3s;top:0;right:0;bottom:0;width:var(--rr-w);border-left:3px solid var(--accent,#8a1c2b)}',
+    '#rr-media{touch-action:manipulation;position:fixed;z-index:60;background:#fff;color:#1b1f27;font:14px/1.45 system-ui,sans-serif;box-shadow:0 0 18px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .3s ease,visibility .3s;top:0;right:0;bottom:0;width:var(--rr-w);border-left:3px solid var(--accent,#8a1c2b)}',
     '#rr-media[data-open="false"]{transform:translateX(100%);visibility:hidden}',
     '#rr-media header{display:flex;align-items:center;justify-content:space-between;padding:.6rem .8rem;border-bottom:1px solid #d9dde3;background:#efece4}',
     '#rr-media header b{font-size:.95rem}',
@@ -31,9 +31,9 @@
     '#rr-media h3{margin:0 0 .5rem;font:600 .95rem system-ui,sans-serif;color:#1f4e79;border:0}',
     '#rr-media video{width:100%;max-height:calc(100vh - 230px);background:#000;border-radius:4px;display:block}',
     '#rr-media audio{width:100%;display:block}',
-    '#rr-media .rr-deck img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border:1px solid #d9dde3;border-radius:4px;background:#f2efe8;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}',
+    '#rr-media .rr-deck img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border:1px solid #d9dde3;border-radius:4px;background:#f2efe8;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}',
     '#rr-media .rr-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem}',
-    '#rr-media .rr-nav button{width:44px;height:36px;margin:0;padding:0;border:1px solid #bfc5ce;border-radius:4px;background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:#1b1f27}',
+    '#rr-media .rr-nav button{width:64px;height:52px;margin:0;padding:0 0 .2rem;border:1px solid #bfc5ce;border-radius:8px;background:#fff;font-size:2.2rem;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;line-height:1;cursor:pointer;color:#1b1f27}',
     '#rr-media .rr-nav button:disabled{opacity:.35;cursor:default}',
     '#rr-media .rr-count{font:600 .82rem system-ui,sans-serif;color:#5b6472;font-variant-numeric:tabular-nums}',
     '#rr-media .rr-links{margin:.5rem 0 0;font-size:.82rem}',
@@ -151,7 +151,7 @@
     if (t === 'slides' && !img.getAttribute('src')) go(0); // load slides only when asked for
   }
 
-  // Slide viewer: one image per slide; buttons, arrow keys, tap and swipe.
+  // Slide viewer: one image per slide; buttons, arrow keys and swipe.
   var deck = panel.querySelector('.rr-deck'), img = deck.querySelector('img'), cur = 0;
   var prev = deck.querySelector('.rr-prev'), next = deck.querySelector('.rr-next'), count = deck.querySelector('.rr-count');
   function src(i) { return 'media/slides/' + (i < 9 ? '0' : '') + (i + 1) + '.jpg'; }
@@ -171,14 +171,13 @@
     if (e.key === 'ArrowLeft') go(cur - 1);
     if (e.key === 'ArrowRight') go(cur + 1);
   });
-  var x0 = null, swiped = false;
-  img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; swiped = false; }, { passive: true });
+  var x0 = null;
+  img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   img.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); }
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
   });
-  img.addEventListener('click', function () { if (!swiped) go(cur + 1); swiped = false; });
   // Expand: real full screen where the browser allows it. iPhone Safari only
   // allows it for video (native player); elsewhere fill the screen with CSS.
   var fsBtn = panel.querySelector('.rr-fs'), vid = panel.querySelector('video');
