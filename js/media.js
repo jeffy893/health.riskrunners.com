@@ -233,6 +233,6 @@
     var touch = function () { used = true; clearTimeout(idle); };
     panel.addEventListener('pointerdown', touch);
     panel.addEventListener('focusin', touch);
-    idle = setTimeout(function () { if (!used && !playing()) set(false, false); }, 9000);
+    idle = setTimeout(function () { if (!used && !playing()) set(false, false); }, 3000);
   }
 })();
