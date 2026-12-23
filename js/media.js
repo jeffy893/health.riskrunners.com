@@ -7,6 +7,8 @@
     "video": "How_Averages_Hide_Healthcare_Bias.mp4",
     "videoTitle": "How Averages Hide Healthcare Bias",
     "audio": "Why_You_Wait_So_Long_for_Healthcare.m4a",
+    "audioSeconds": 1308,
+    "audioLength": "21:48",
     "audioTitle": "Why You Wait So Long for Healthcare",
     "slides": "Mathematics_of_the_Moral_Queue.pdf",
     "slideCount": 17,
@@ -30,7 +32,28 @@
     '#rr-media .rr-body>section.on{display:block}',
     '#rr-media h3{margin:0 0 .5rem;font:600 .95rem system-ui,sans-serif;color:#1f4e79;border:0}',
     '#rr-media video{width:100%;max-height:calc(100vh - 230px);background:#000;border-radius:4px;display:block}',
-    '#rr-media audio{width:100%;display:block}',
+    '#rr-media audio{display:none}',
+    '#rr-media .rr-pod{background:#f6f4ef;border:1px solid #d9dde3;border-radius:12px;padding:1rem .9rem .9rem}',
+    '#rr-media .rr-pod button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;cursor:pointer;margin:0;padding:0;font:inherit}',
+    '#rr-media .rr-seek{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:none}',
+    '#rr-media .rr-seek::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--accent,#8a1c2b) var(--p,0%),#d3d7dd var(--p,0%))}',
+    '#rr-media .rr-seek::-moz-range-track{height:8px;border-radius:4px;background:#d3d7dd}',
+    '#rr-media .rr-seek::-moz-range-progress{height:8px;border-radius:4px;background:var(--accent,#8a1c2b)}',
+    '#rr-media .rr-seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--accent,#8a1c2b);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}',
+    '#rr-media .rr-seek::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent,#8a1c2b);border:3px solid #fff}',
+    '#rr-media .rr-time{display:flex;justify-content:space-between;font:600 .85rem system-ui,sans-serif;color:#5b6472;font-variant-numeric:tabular-nums;margin:.15rem 0 .6rem}',
+    '#rr-media .rr-ctl{display:flex;align-items:center;justify-content:center;gap:1.4rem}',
+    '#rr-media .rr-play{width:76px;height:76px;border-radius:50%;border:0;background:var(--accent,#8a1c2b);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}',
+    '#rr-media .rr-play:active{filter:brightness(.85)}',
+    '#rr-media .rr-play svg{width:40px;height:40px}',
+    '#rr-media .rr-play .rr-i-pause,#rr-media .rr-play.on .rr-i-play{display:none}',
+    '#rr-media .rr-play.on .rr-i-pause{display:inline}',
+    '#rr-media .rr-back,#rr-media .rr-fwd{position:relative;width:60px;height:60px;border-radius:50%;border:1px solid #bfc5ce;background:#fff;color:#1b1f27;display:flex;align-items:center;justify-content:center}',
+    '#rr-media .rr-back:active,#rr-media .rr-fwd:active{background:#efece4}',
+    '#rr-media .rr-back svg,#rr-media .rr-fwd svg{width:40px;height:40px}',
+    '#rr-media .rr-back b,#rr-media .rr-fwd b{position:absolute;font:700 .68rem system-ui,sans-serif;top:50%;left:50%;transform:translate(-50%,-42%)}',
+    '#rr-media .rr-rate{display:block;margin:.8rem auto 0!important;min-width:64px;height:40px;padding:0 .8rem!important;border-radius:20px;border:1px solid #bfc5ce;background:#fff;font:700 .9rem system-ui,sans-serif!important;color:#1b1f27}',
+    '#rr-media .rr-pod.rr-wait .rr-play{opacity:.7}',
     '#rr-media .rr-deck img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border:1px solid #d9dde3;border-radius:4px;background:#f2efe8;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}',
     '#rr-media .rr-nav{display:flex;align-items:center;gap:.6rem;margin-top:.6rem}',
     '#rr-media .rr-nav button{flex:1 1 0;height:56px;margin:0;padding:0;border:1px solid #bfc5ce;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;line-height:1;cursor:pointer;color:#1b1f27}',
@@ -76,7 +99,7 @@
     '#rr-media .rr-body h3,#rr-media .rr-body .rr-links{display:none}',
     '#rr-media video{width:100%;height:calc(100vh - 82px);height:calc(100dvh - 82px);max-height:none;object-fit:contain}',
     '#rr-media .rr-deck img{height:calc(100vh - 82px);height:calc(100dvh - 82px);aspect-ratio:auto}',
-    '#rr-media audio{margin-top:1rem}',
+    '#rr-media .rr-pod{max-width:560px;margin:.6rem auto 0}',
     '#rr-media-tab{bottom:auto;top:50%;right:0;transform:translateY(-50%);padding:.9rem 0;width:var(--rr-tab);border-radius:6px 0 0 6px;writing-mode:vertical-rl}',
     '}',
     /* expanded: edge to edge */
@@ -91,7 +114,6 @@
     '#rr-media.rr-full .rr-body>section.on{display:flex;flex:1;align-items:center;justify-content:center;height:100%}',
     '#rr-media.rr-full .rr-deck{width:100%;height:100%}',
     '#rr-media.rr-full video,#rr-media.rr-full .rr-deck img{width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#000;object-fit:contain;aspect-ratio:auto}',
-    '#rr-media.rr-full audio{width:min(600px,90%);margin:auto}',
     '@media (prefers-reduced-motion:reduce){#rr-media,html{transition:none!important}}'
   ].join('\n');
 
@@ -119,7 +141,15 @@
     '<div class="rr-body">' +
     '<section data-p="video" class="on"><h3>' + M.videoTitle + '</h3><video controls preload="none" playsinline poster="media/poster.jpg" src="' + enc(M.video) + '"></video>' +
     '<p class="rr-links"><a href="' + enc(M.video) + '" download>Download video</a></p></section>' +
-    '<section data-p="audio"><h3>' + M.audioTitle + '</h3><audio controls preload="none" src="' + enc(M.audio) + '"></audio>' +
+    '<section data-p="audio"><h3>' + M.audioTitle + '</h3><audio preload="none" src="' + enc(M.audio) + '"></audio>' +
+    '<div class="rr-pod">' +
+    '<input class="rr-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">' +
+    '<div class="rr-time"><span class="rr-now">0:00</span><span class="rr-dur">' + (M.audioLength || '') + '</span></div>' +
+    '<div class="rr-ctl">' +
+    '<button type="button" class="rr-back" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><b>15</b></button>' +
+    '<button type="button" class="rr-play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="rr-i-play" fill="currentColor" d="M8 5v14l11-7z"/><path class="rr-i-pause" fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>' +
+    '<button type="button" class="rr-fwd" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/></svg><b>30</b></button>' +
+    '</div><button type="button" class="rr-rate" aria-label="Playback speed">1×</button></div>' +
     '<p class="rr-links"><a href="' + enc(M.audio) + '" download>Download podcast</a></p></section>' +
     '<section data-p="slides"><h3>' + M.slidesTitle + '</h3>' +
     '<div class="rr-deck"><img alt="" decoding="async">' +
@@ -211,6 +241,56 @@
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
   });
+  // Podcast player: large custom controls over a hidden <audio>.
+  var au = panel.querySelector('audio'), pod = panel.querySelector('.rr-pod');
+  var pPlay = pod.querySelector('.rr-play'), pSeek = pod.querySelector('.rr-seek');
+  var pNow = pod.querySelector('.rr-now'), pDur = pod.querySelector('.rr-dur'), pRate = pod.querySelector('.rr-rate');
+  var RATES = [1, 1.25, 1.5, 1.75, 2, 0.75], ri = 0, dragging = false;
+  function hms(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = t % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+  function dur() { return isFinite(au.duration) && au.duration > 0 ? au.duration : (M.audioSeconds || 0); }
+  function tick() {
+    var d = dur(), p = d ? au.currentTime / d : 0;
+    if (!dragging) pSeek.value = Math.round(p * 1000);
+    pSeek.style.setProperty('--p', (pSeek.value / 10) + '%');
+    pNow.textContent = hms(dragging && d ? pSeek.value / 1000 * d : au.currentTime);
+    if (d) pDur.textContent = hms(d);
+  }
+  function state() {
+    var on = !au.paused && !au.ended;
+    pPlay.classList.toggle('on', on);
+    pPlay.setAttribute('aria-label', on ? 'Pause' : 'Play');
+  }
+  function jump(dt) {
+    var d = dur();
+    au.currentTime = Math.max(0, Math.min(d ? d - 0.5 : Infinity, au.currentTime + dt));
+    tick();
+  }
+  pPlay.addEventListener('click', function () {
+    if (au.paused || au.ended) { var r = au.play(); if (r && r.catch) r.catch(function () {}); } else au.pause();
+  });
+  pod.querySelector('.rr-back').addEventListener('click', function () { jump(-15); });
+  pod.querySelector('.rr-fwd').addEventListener('click', function () { jump(30); });
+  pRate.addEventListener('click', function () {
+    ri = (ri + 1) % RATES.length;
+    au.playbackRate = RATES[ri];
+    pRate.textContent = RATES[ri] + '×';
+  });
+  pSeek.addEventListener('input', function () { dragging = true; tick(); });
+  pSeek.addEventListener('change', function () {
+    var d = dur();
+    if (d) au.currentTime = pSeek.value / 1000 * d;
+    dragging = false; tick();
+  });
+  ['play', 'pause', 'ended'].forEach(function (ev) { au.addEventListener(ev, state); });
+  ['timeupdate', 'durationchange', 'loadedmetadata', 'seeked'].forEach(function (ev) { au.addEventListener(ev, tick); });
+  au.addEventListener('waiting', function () { pod.classList.add('rr-wait'); });
+  au.addEventListener('playing', function () { pod.classList.remove('rr-wait'); });
+  au.addEventListener('ratechange', function () { au.playbackRate = RATES[ri]; });
+
   // Expand: real full screen where the browser allows it. iPhone Safari only
   // allows it for video (native player); elsewhere fill the screen with CSS.
   var fsBtn = panel.querySelector('.rr-fs'), vid = panel.querySelector('video');
