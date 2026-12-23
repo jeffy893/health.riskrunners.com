@@ -39,7 +39,7 @@
     '#rr-media-tab[hidden]{display:none}',
     '#rr-media button:focus-visible,#rr-media-tab:focus-visible{outline:3px solid #2fb8a0;outline-offset:1px}',
     /* push layout: reserve space so nothing is covered */
-    '@media (min-width:900px){html{transition:padding-right .3s ease}html.rr-open{padding-right:var(--rr-w)}html.rr-shut{padding-right:var(--rr-tab)}}',
+    '@media (min-width:900px){:root.rr-wide{--rr-w:600px}html{transition:padding-right .3s ease}html.rr-open{padding-right:var(--rr-w)}html.rr-shut{padding-right:var(--rr-tab)}}',
     '@media (max-width:899px){',
     '#rr-media{top:auto;left:0;width:auto;height:' + SHEET + ';border-left:0;border-top:3px solid var(--accent,#8a1c2b)}',
     '#rr-media[data-open="false"]{transform:translateY(100%)}',
@@ -101,9 +101,10 @@
     Array.prototype.forEach.call(panel.querySelectorAll('.rr-body>section'), function (s) {
       s.classList.toggle('on', s.getAttribute('data-p') === t);
     });
+    root.classList.toggle('rr-wide', t === 'slides');
     var box = panel.querySelector('.rr-frame');
     if (t === 'slides' && !box.firstChild) { // load the PDF only when asked for
-      box.appendChild(el('iframe', { src: enc(M.slides) + '#view=FitH', title: M.slidesTitle }));
+      box.appendChild(el('iframe', { src: enc(M.slides) + '#view=Fit&navpanes=0', title: M.slidesTitle }));
     }
   }
   panel.querySelector('.rr-tabs').addEventListener('click', function (e) {
